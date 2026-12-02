@@ -1,7 +1,7 @@
 export module gen;
 import std;
 
-std::vector<int> gen_array(int size)
+export std::vector<int> gen_array(int size)
 {
 	if (size < 0) throw std::invalid_argument("Error! Degenerate size!");
 	std::vector<int> arr;
@@ -13,4 +13,13 @@ std::vector<int> gen_array(int size)
 		arr.push_back(dist(gen));
 	}
 	return arr;
+}
+
+export std::ostream& operator<<(std::ostream& os, const std::vector<int>& vec)
+{
+	for (size_t i = 0; i < vec.size(); ++i)
+	{
+		os << vec[i] << " ";
+	}
+	return os;
 }
