@@ -15,10 +15,7 @@ Node* vec_to_list(const std::vector<int>& vec)
 	for (int i = 1; i < vec.size(); ++i)
 	{
 		cur->_next = new Node(vec[i]);
-		if (vec[i + 1])
-		{
-			cur = cur->_next;
-		}
+		cur = cur->_next;
 	}
 	return head;
 }
@@ -26,7 +23,7 @@ Node* vec_to_list(const std::vector<int>& vec)
 export stats selection_sort(std::vector<int>& vec) //сортировка выбором
 {
 	stats count;
-	if (vec.empty()) return count;
+	if (vec.size() <= 1) return count;
 	Node* head = vec_to_list(vec);
 	for (int i = 0; i < static_cast<int>(vec.size()); ++i)
 	{
@@ -57,10 +54,7 @@ export stats selection_sort(std::vector<int>& vec) //сортировка выб
 	for (size_t i = 0; i < vec.size(); ++i)
 	{
 		vec[i] = current->_value;
-		if (current->_next)
-		{
-			current = current->_next;
-		}
+		if (current->_next) current = current->_next;
 	}
 	while (head)
 	{
@@ -74,8 +68,8 @@ export stats selection_sort(std::vector<int>& vec) //сортировка выб
 export stats comb_sort(std::vector<int>& vec) // сортировка расчёской
 {
 	stats count;
-	if (vec.empty()) return count;
-	for (int step = static_cast<int>(vec.size()); step > 1; int(step /= 1.247))
+	if (vec.size() <= 1) return count;
+	for (int step = static_cast<int>(vec.size()) - 1; step > 1; step = static_cast<int>(step / 1.3))
 	{
 		for (int i = 0; i < static_cast<int>(vec.size()) - step; ++i)
 		{
@@ -141,13 +135,14 @@ export stats comb_merge_sort(std::vector<int>& vec) // сортировка ес
 		int series_count = 1;
 		for (int i = 1; i < n; ++i)
 		{
+			++count.comparison_count;
 			if (vec[i - 1] > vec[i])
 			{
 				series.push_back(i - 1);
 				++series_count;
 			}
 		}
-		series.push_back(n);
+		series.push_back(n - 1);
 
 		if (series_count == 1) break;
 
